@@ -15,7 +15,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   const inStock = product.stock > 0;
   
-  // Calculate average rating if reviews exist
+
   const averageRating = product.reviews?.length 
     ? (product.reviews.reduce((acc, rev) => acc + (rev.rating || 0), 0) / product.reviews.length).toFixed(1)
     : "No ratings yet";
@@ -24,7 +24,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
     <div className="min-h-screen bg-neutral-950 px-4 py-8 md:py-16 text-neutral-50 selection:bg-blue-500/30">
       <div className="container mx-auto max-w-6xl">
         
-        {/* Breadcrumbs */}
+
         <nav className="flex items-center gap-2 text-sm text-neutral-500 mb-8">
           <Link href="/products" className="hover:text-neutral-300 transition-colors">Products</Link>
           <ChevronRight className="size-4" />
@@ -41,7 +41,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           
-          {/* Image Gallery */}
+
           <div className="space-y-4">
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 flex items-center justify-center">
               {product.images[0] ? (
@@ -53,10 +53,10 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               ) : (
                 <span className="text-neutral-600">No Image Available</span>
               )}
-              {/* Optional: Add a subtle inner shadow/glow for depth */}
+          
               <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded-2xl pointer-events-none"></div>
             </div>
-            {/* Thumbnails if multiple images exist */}
+
             {product.images.length > 1 && (
               <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
                 {product.images.map((img, i) => (
@@ -68,7 +68,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
 
-          {/* Product Info */}
+
           <div className="flex flex-col">
             <div className="mb-6">
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 text-white">
@@ -105,7 +105,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               {product.description}
             </div>
 
-            {/* Action Area */}
+
             <div className="mt-auto">
               {product.category && (
                 <div className="mb-6">
@@ -120,7 +120,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
               <div className="pt-6 border-t border-neutral-800 space-y-6">
                 <AddToCartButton product={product} />
 
-                {/* Trust Badges */}
+ 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
                   <div className="flex items-center gap-3 text-sm text-neutral-400">
                     <ShieldCheck className="size-5 text-blue-400 shrink-0" />

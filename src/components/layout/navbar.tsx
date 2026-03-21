@@ -34,7 +34,7 @@ export function Navbar() {
 
   const handleCartClick = () => {
     if (!session?.user) {
-      router.push("/login"); // Only logged-in users get a cart!
+      router.push("/login"); 
     } else {
       router.push("/cart");
     }
@@ -49,7 +49,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         
-        {/* Brand & Desktop Nav */}
+
         <div className="flex items-center gap-8">
           <MelotonicsLogo href="/" textClassName="text-xl font-bold tracking-tight text-foreground hidden sm:inline-block" />
 
@@ -75,10 +75,9 @@ export function Navbar() {
           </nav>
         </div>
 
-        {/* Right Actions */}
         <div className="flex items-center gap-2 sm:gap-4">
           
-          {/* Cart Icon */}
+
           <Button 
             variant="ghost" 
             size="icon" 
@@ -94,7 +93,7 @@ export function Navbar() {
             )}
           </Button>
 
-          {/* User Auth Nav */}
+
           {isPending ? (
             <div className="h-9 w-20 animate-pulse rounded-md bg-muted"></div>
           ) : session?.user ? (
@@ -142,7 +141,7 @@ export function Navbar() {
             </div>
           )}
 
-          {/* Mobile Menu */}
+
           <Sheet>
             <SheetTrigger className={buttonVariants({ variant: "ghost", size: "icon" }) + " md:hidden"}>
               <Menu className="size-5" />

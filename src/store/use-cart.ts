@@ -51,12 +51,12 @@ export const useCart = create<CartStore>()(
 
       clearCart: () => set({ items: [] }),
 
-      // Override totalItems from server-side cart data
+
       setTotalItems: (count) => set((state) => {
-        // Only update if the count differs from current computed total
+
         const currentTotal = state.items.reduce((t, i) => t + i.quantity, 0);
         if (currentTotal !== count) {
-          // Create a placeholder items array so the computed getter returns the correct count
+
           return { items: Array.from({ length: count }, (_, i) => ({ productId: `server-${i}`, name: '', price: 0, quantity: 1 })) };
         }
         return {};

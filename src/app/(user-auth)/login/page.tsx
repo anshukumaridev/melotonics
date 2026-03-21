@@ -45,10 +45,10 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-50 flex flex-col md:flex-row font-sans selection:bg-blue-500/30">
-      {/* Left side: Technical / Branding Aesthetic */}
+
       <div className="relative hidden md:flex flex-1 flex-col justify-between overflow-hidden p-10 bg-neutral-950 border-r border-neutral-900/50">
         <div className="absolute inset-0 z-0 opacity-20">
-          {/* Abstract Circuit / Grid Background */}
+
           <div className="h-full w-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
           <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-blue-500 opacity-20 blur-[100px]"></div>
         </div>

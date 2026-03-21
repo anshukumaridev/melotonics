@@ -98,13 +98,13 @@ export default function CartPage() {
         </Card>
       ) : (
         <div className="grid lg:grid-cols-3 gap-6">
-          {/* Cart Items */}
+\
           <div className="lg:col-span-2 space-y-3">
             {cartItems.map((item) => (
               <Card key={item.id} className="bg-neutral-900/50 border-neutral-800">
                 <CardContent className="py-4 px-5">
                   <div className="flex items-center gap-4">
-                    {/* Product Image */}
+\
                     <div className="size-16 rounded-lg bg-neutral-800 overflow-hidden shrink-0 border border-neutral-700">
                       {item.product.images?.[0] ? (
                         <img src={item.product.images[0]} alt="" className="w-full h-full object-cover" />
@@ -115,14 +115,14 @@ export default function CartPage() {
                       )}
                     </div>
 
-                    {/* Product Info */}
+\
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-white truncate">{item.product.name}</p>
                       <p className="text-xs text-neutral-500">{item.product.category?.name}</p>
                       <p className="text-sm font-medium text-blue-400 mt-1">${item.product.price.toFixed(2)}</p>
                     </div>
 
-                    {/* Quantity Controls */}
+\
                     <div className="flex items-center gap-2">
                       <Button
                         variant="outline"
@@ -145,12 +145,12 @@ export default function CartPage() {
                       </Button>
                     </div>
 
-                    {/* Item Total */}
+\
                     <p className="text-sm font-semibold text-white w-20 text-right">
                       ${(item.quantity * item.product.price).toFixed(2)}
                     </p>
 
-                    {/* Remove */}
+\
                     <Button
                       variant="ghost"
                       size="icon"
@@ -166,7 +166,7 @@ export default function CartPage() {
             ))}
           </div>
 
-          {/* Order Summary */}
+\
           <div>
             <Card className="bg-neutral-900/50 border-neutral-800 sticky top-20">
               <CardContent className="py-6 space-y-4">

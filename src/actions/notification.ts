@@ -5,10 +5,9 @@ import { revalidatePath } from "next/cache";
 import { sendPushNotification } from "@/lib/push";
 
 export async function sendBroadcastNotification(adminId: string, title: string, message: string) {
-  // Push to PWA subscribers
+
   await sendPushNotification(title, message);
 
-  // Revalidate admin panel
   revalidatePath("/admin/notifications");
 }
 
@@ -22,7 +21,6 @@ export async function sendUserNotification(adminId: string, userId: string, titl
     },
   });
   
-  // NOTE: For a specific user push, we would need to filter subscriptions by userId.
   revalidatePath("/notifications");
   return notification;
 }

@@ -16,7 +16,7 @@ export async function getDashboardStats() {
     prisma.order.count(),
     prisma.order.aggregate({
       _sum: { totalPrice: true },
-      where: { status: { not: "CANCELLED" } }, // revenue from non-cancelled orders
+      where: { status: { not: "CANCELLED" } }, 
     }),
     prisma.product.count(),
     prisma.order.findMany({
@@ -24,7 +24,7 @@ export async function getDashboardStats() {
       include: { user: true, orderItems: { include: { product: true } } },
       orderBy: { createdAt: "desc" },
     }),
-    // Advanced Product Performance Analytic: Group by sold quantity
+
     prisma.orderItem.groupBy({
       by: ["productId"],
       _sum: { quantity: true },
@@ -33,7 +33,7 @@ export async function getDashboardStats() {
     }),
   ]);
 
-  // Expand product details for top products
+
   const topProducts = await prisma.product.findMany({
     where: { id: { in: topProductsRaw.map((p) => p.productId) } },
   });

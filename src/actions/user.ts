@@ -18,7 +18,6 @@ export async function updateProfile(userId: string, rawData: { name?: string; im
 }
 
 export async function updateUserRole(adminId: string, targetUserId: string, newRole: UserRole) {
-  // In a real app, you would verify the adminId actually belongs to an Admin here.
   const user = await prisma.user.update({
     where: { id: targetUserId },
     data: { role: newRole },
@@ -28,7 +27,6 @@ export async function updateUserRole(adminId: string, targetUserId: string, newR
   return user;
 }
 
-// Temporary: Used by admin register page to promote user to ADMIN after creation
 export async function promoteToAdmin(email: string) {
   const user = await prisma.user.update({
     where: { email },

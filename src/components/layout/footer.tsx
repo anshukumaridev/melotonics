@@ -9,8 +9,8 @@ export function Footer() {
     <footer className="bg-neutral-950 border-t border-neutral-900 pt-16 pb-8 text-neutral-400">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
-          {/* Brand */}
+
+
           <div className="space-y-4">
             <MelotonicsLogo href="/" textClassName="text-2xl font-bold tracking-tight text-neutral-50" />
             <p className="text-sm text-neutral-500 leading-relaxed max-w-xs">
@@ -23,7 +23,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+
           <div className="space-y-4">
             <h3 className="text-sm font-semibold tracking-wider text-neutral-50 uppercase">Explore</h3>
             <ul className="space-y-3 text-sm">
@@ -35,7 +35,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Support */}
+
           <div className="space-y-4">
             <h3 className="text-sm font-semibold tracking-wider text-neutral-50 uppercase">Customer Service</h3>
             <ul className="space-y-3 text-sm">
@@ -48,21 +48,23 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
+
           <div className="space-y-4">
             <h3 className="text-sm font-semibold tracking-wider text-neutral-50 uppercase">Contact Info</h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
                 <MapPin className="size-5 text-neutral-500 shrink-0" />
-                <span>123 Silicon Valley Road<br />San Jose, CA 95131</span>
+                <span>Sant Nagar <br />
+                  Burari, Delhi 110084
+                  India</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="size-5 text-neutral-500 shrink-0" />
-                <span>1-800-MELOTONICS</span>
+                <span>+91 9654340831</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="size-5 text-neutral-500 shrink-0" />
-                <span>support@melotonics.com</span>
+                <span>anshukumari22085@gmail.com</span>
               </li>
             </ul>
           </div>

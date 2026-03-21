@@ -60,7 +60,7 @@ export default function UserProductsPage() {
         <p className="text-neutral-400 mt-1">{products.length} components available</p>
       </div>
 
-      {/* Search & Filters */}
+
       <div className="flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-2.5 size-4 text-neutral-500" />
@@ -89,7 +89,7 @@ export default function UserProductsPage() {
         </div>
       </div>
 
-      {/* Product Grid */}
+
       {filtered.length === 0 ? (
         <Card className="bg-neutral-900/50 border-neutral-800">
           <CardContent className="py-16 text-center">

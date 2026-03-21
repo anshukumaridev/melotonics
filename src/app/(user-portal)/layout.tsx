@@ -27,7 +27,7 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
   const pathname = usePathname();
   const [cartCount, setCartCount] = useState(0);
 
-  // Fetch real cart count from database on mount and when session is available
+
   useEffect(() => {
     if (session?.user?.id) {
       getUserCart(session.user.id).then((items) => {
@@ -35,7 +35,7 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
         setCartCount(count);
       }).catch(console.error);
     }
-  }, [session?.user?.id, pathname]); // Re-fetch on navigation too
+  }, [session?.user?.id, pathname]); 
 
   useEffect(() => {
     if (!isPending && !session?.user) {
@@ -67,13 +67,13 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
 
   return (
     <>
-      {/* User Portal Topbar */}
+
       <header className="sticky top-0 z-50 w-full border-b border-neutral-800 bg-neutral-950/80 backdrop-blur-md">
         <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand */}
+
           <MelotonicsLogo href="/" textClassName="text-xl font-bold tracking-tight text-white hidden sm:inline-block" />
 
-          {/* Desktop Nav */}
+
           <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -99,7 +99,7 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
             })}
           </nav>
 
-          {/* Right Actions */}
+
           <div className="flex items-center gap-3">
             <div className="hidden md:flex items-center gap-3">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-800">
@@ -118,7 +118,7 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
               </Button>
             </div>
 
-            {/* Mobile Menu */}
+
             <Sheet>
               <SheetTrigger className={buttonVariants({ variant: "ghost", size: "icon" }) + " md:hidden text-neutral-400"}>
                 <Menu className="size-5" />
@@ -180,10 +180,10 @@ export default function UserPortalLayout({ children }: { children: React.ReactNo
         </div>
       </header>
 
-      {/* Page Content */}
+
       <main className="flex-1">{children}</main>
 
-      {/* Footer */}
+ 
       <Footer />
     </>
   );

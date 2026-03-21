@@ -14,7 +14,7 @@ export default async function ProductsPage() {
     <div className="min-h-screen bg-neutral-950 px-4 py-8 md:py-16 text-neutral-50 selection:bg-blue-500/30">
       <div className="container mx-auto max-w-7xl">
         
-        {/* Header & Filters */}
+
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-neutral-800 pb-8">
           <div>
             <h1 className="text-4xl font-bold tracking-tight mb-4">All Components</h1>
@@ -37,7 +37,7 @@ export default async function ProductsPage() {
           </div>
         </div>
 
-        {/* Product Grid */}
+
         {products.length === 0 ? (
           <div className="text-center py-24 bg-neutral-900/30 rounded-2xl border border-neutral-800">
             <h3 className="text-xl font-medium text-neutral-300">No products found</h3>

@@ -7,7 +7,7 @@ export async function addReview(userId: string, productId: string, rating: numbe
   const review = await prisma.review.create({
     data: { userId, productId, rating, comment },
   });
-  revalidatePath(`/products/${productId}`); // revalidate the specific product page later if needed
+  revalidatePath(`/products/${productId}`);
   revalidatePath("/products");
   return review;
 }

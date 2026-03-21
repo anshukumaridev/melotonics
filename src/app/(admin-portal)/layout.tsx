@@ -29,7 +29,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     if (!isPending) {
-       // @ts-ignore - Temporary bypass until BetterAuth types sync the role correctly via Prisma
       const isAdmin = session?.user?.role === "ADMIN";
       
       if (!session || !isAdmin) {
@@ -113,14 +112,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="min-h-screen bg-neutral-950 flex">
-      {/* Desktop Sidebar */}
+
       <aside className="hidden md:block w-64 shrink-0 fixed inset-y-0 left-0 z-50">
         <SidebarContent />
       </aside>
 
-      {/* Main Content Area */}
+
       <main className="flex-1 md:ml-64 flex flex-col min-h-screen relative">
-        {/* Mobile Header */}
+
         <header className="md:hidden sticky top-0 z-40 h-16 border-b border-neutral-800 bg-neutral-950/80 backdrop-blur-md flex items-center justify-between px-4">
           <MelotonicsLogo href="/admin/dashboard" size="sm" showText={false} />
           <span className="font-bold text-white">Admin</span>
@@ -134,7 +133,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </Sheet>
         </header>
 
-        {/* Page Content */}
         <div className="flex-1 p-4 md:p-8">
           {children}
         </div>

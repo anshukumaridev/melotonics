@@ -93,7 +93,7 @@ export default function RootLayout({
               name: "Melotonics",
               description:
                 "Digital electronic components selling platform for sensors, ICs, microcontrollers, and embedded electronics parts.",
-              url: "https://melotonics.com",
+              url: "https://melotonics.vercel.app",
               category: "Electronics Store",
             }),
           }}

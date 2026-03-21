@@ -30,7 +30,7 @@ export default function UserProductDetailPage() {
   const [loading, setLoading] = useState(true);
   const [addingToCart, setAddingToCart] = useState(false);
 
-  // Review form
+
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -84,7 +84,7 @@ export default function UserProductDetailPage() {
 
   return (
     <div className="container mx-auto max-w-6xl px-4 py-8 space-y-8">
-      {/* Breadcrumbs */}
+
       <nav className="flex items-center gap-2 text-sm text-neutral-500">
         <Link href="/shop" className="hover:text-neutral-300 transition-colors">Products</Link>
         <ChevronRight className="size-4" />
@@ -97,9 +97,9 @@ export default function UserProductDetailPage() {
         <span className="text-neutral-300 truncate">{product.name}</span>
       </nav>
 
-      {/* Product Details */}
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-        {/* Image */}
+
         <div className="aspect-square rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800 flex items-center justify-center">
           {product.images?.[0] ? (
             <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
@@ -108,7 +108,7 @@ export default function UserProductDetailPage() {
           )}
         </div>
 
-        {/* Info */}
+
         <div className="flex flex-col">
           <h1 className="text-3xl font-bold tracking-tight text-white mb-3">{product.name}</h1>
 
@@ -162,17 +162,17 @@ export default function UserProductDetailPage() {
         </div>
       </div>
 
-      {/* Reviews Section */}
+
       <div className="space-y-6 pt-8 border-t border-neutral-800">
         <h2 className="text-2xl font-bold text-white">Customer Reviews</h2>
 
-        {/* Write Review */}
+
         <Card className="bg-neutral-900/50 border-neutral-800">
           <CardHeader>
             <CardTitle className="text-lg text-white">Write a Review</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            {/* Star Rating Picker */}
+
             <div className="flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((s) => (
                 <button
@@ -214,7 +214,7 @@ export default function UserProductDetailPage() {
           </CardContent>
         </Card>
 
-        {/* Reviews List */}
+
         {reviews.length === 0 ? (
           <p className="text-neutral-500 text-center py-8">No reviews yet. Be the first to review this product!</p>
         ) : (

@@ -48,7 +48,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-50 flex flex-col md:flex-row-reverse font-sans selection:bg-indigo-500/30">
-      {/* Right side: Technical / Branding Aesthetic */}
+
       <div className="relative hidden md:flex flex-1 flex-col justify-between overflow-hidden p-10 bg-neutral-950 border-l border-neutral-900/50">
         <div className="absolute inset-0 z-0 opacity-20">
           <div className="h-full w-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -82,7 +82,7 @@ export default function RegisterPage() {
         </motion.div>
       </div>
 
-      {/* Left side: Register Form */}
+
       <div className="flex flex-1 items-center justify-center p-6 md:p-10 relative">
         <div className="absolute inset-0 z-0 bg-neutral-950/80 md:hidden"></div>
         <motion.div 

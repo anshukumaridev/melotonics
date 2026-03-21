@@ -24,7 +24,6 @@ export async function updatePaymentStatus(paymentId: string, orderId: string, st
     data: { status },
   });
   
-  // If payment succeeded, automatically transition order to PROCESSING
   if (status === "SUCCESS") {
     await prisma.order.update({
       where: { id: orderId },

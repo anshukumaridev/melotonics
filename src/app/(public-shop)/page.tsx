@@ -7,9 +7,9 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-neutral-950 selection:bg-blue-500/30">
       
-      {/* Hero Section */}
+
       <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden border-b border-white/10">
-        {/* Background Grid & Glows */}
+
         <div className="absolute inset-0 z-0">
           <div className="absolute left-[50%] top-0 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px]"></div>
           <div className="h-full w-full bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
@@ -47,7 +47,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Value Props Section */}
+
       <section className="py-24 bg-neutral-950">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -80,7 +80,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured CTA */}
+
       <section className="py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-600/5"></div>
         <div className="container relative z-10 mx-auto px-4 text-center">

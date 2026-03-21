@@ -16,13 +16,30 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate API delay for sending email
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    const form = e.currentTarget;
     
-    setIsSubmitting(false);
-
-    toast.success("Message sent perfectly! Our team will respond shortly.");
-    e.currentTarget.reset();
+    try {
+      const formData = new FormData(form);
+      formData.append("access_key", process.env.NEXT_PUBLIC_ACCESS_KEY || "");
+  
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+  
+      const data = await response.json();
+      
+      if (data.success) {
+        toast.success("Message sent perfectly! Our team will respond shortly.");
+        form.reset();
+      } else {
+        toast.error(data.message || "Failed to send message. Please try again later.");
+      }
+    } catch (error) {
+      toast.error("An error occurred. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -35,7 +52,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           
-          {/* Contact Info Side */}
+
           <div className="space-y-8">
             <div className="flex items-start gap-4">
               <div className="flex size-12 items-center justify-center rounded-xl bg-blue-500/10 border border-blue-500/20 shrink-0">
@@ -44,7 +61,7 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-xl font-semibold mb-1">Email Support</h3>
                 <p className="text-neutral-400 text-sm mb-2">Our technical team responds within 24 hours.</p>
-                <a href="mailto:support@melotonics.com" className="text-blue-400 hover:underline">support@melotonics.com</a>
+                <a href="mailto:anshukumari22085@gmail.com" className="text-blue-400 hover:underline">anshukumari22085@gmail.com</a>
               </div>
             </div>
 
@@ -55,7 +72,7 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-xl font-semibold mb-1">Enterprise Sales</h3>
                 <p className="text-neutral-400 text-sm mb-2">Need a massive bulk order? Call our B2B team.</p>
-                <a href="tel:+18005550199" className="text-indigo-400 hover:underline">+1 (800) 555-0199</a>
+                <a href="tel:+919654340831" className="text-indigo-400 hover:underline">+91 9654340831</a>
               </div>
             </div>
 
@@ -66,15 +83,15 @@ export default function ContactPage() {
               <div>
                 <h3 className="text-xl font-semibold mb-1">Headquarters</h3>
                 <p className="text-neutral-400 text-sm">
-                  123 Silicon Valley Road<br />
-                  San Jose, CA 95131<br />
-                  United States
+                  Sant Nagar<br />
+                  Burari, Delhi 110084<br />
+                  India
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Form Side */}
+
           <Card className="bg-neutral-900/50 border-neutral-800 backdrop-blur-sm">
             <CardHeader>
               <CardTitle>Send a Message</CardTitle>
@@ -82,7 +99,18 @@ export default function ContactPage() {
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-neutral-300">Name</Label>
+                    <Input id="name" name="name" required placeholder="John Doe" className="bg-neutral-950 border-neutral-800" />
+                  </div>
+                  <div className="space-y-2">
+                     <Label htmlFor="email" className="text-neutral-300">Email</Label>
+                     <Input id="email" name="email" type="email" required placeholder="john@example.com" className="bg-neutral-950 border-neutral-800" />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <Label htmlFor="type" className="text-neutral-300">Inquiry Type</Label>
                     <select 

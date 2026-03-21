@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { OrderStatus } from "@/app/generated/prisma/client";
 
 export async function createOrder(userId: string, addressId: string) {
-  // 1. Fetch user's cart
+
   const cartItems = await prisma.cartItem.findMany({
     where: { userId },
     include: { product: true },
@@ -15,10 +15,9 @@ export async function createOrder(userId: string, addressId: string) {
     throw new Error("Cart is empty");
   }
 
-  // 2. Calculate Total Price
+
   const totalPrice = cartItems.reduce((total, item) => total + item.quantity * item.product.price, 0);
 
-  // 3. Create the Order with nested OrderItems and clear the cart in a transaction
   const [order] = await prisma.$transaction([
     prisma.order.create({
       data: {
@@ -29,7 +28,7 @@ export async function createOrder(userId: string, addressId: string) {
           create: cartItems.map((item) => ({
             productId: item.productId,
             quantity: item.quantity,
-            price: item.product.price, // Lock in the price at checkout
+            price: item.product.price, 
           })),
         },
       },
@@ -45,7 +44,6 @@ export async function createOrder(userId: string, addressId: string) {
 }
 
 export async function createOrderFromClient(userId: string, items: { productId: string; quantity: number; price: number }[]) {
-  // Find or create dummy address for the order since we skipped the shipping UI
   let address = await prisma.address.findFirst({ where: { userId }});
   if (!address) {
     address = await prisma.address.create({
@@ -164,9 +162,6 @@ export async function generateInvoiceHTML(orderId: string) {
   });
 
   if (!order) throw new Error("Order not found");
-
-  // In a real production scenario, this string is passed to an HTML-to-PDF library (e.g. puppeteer or react-pdf)
-  // Or served via an API route `GET /api/invoice/[id]` with `Content-Type: text/html`
   return `
     <html>
       <body style="font-family: sans-serif; padding: 20px;">

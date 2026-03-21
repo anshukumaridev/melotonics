@@ -128,7 +128,6 @@ export default function AdminOrdersPage() {
 
               {expandedId === order.id && (
                 <CardContent className="space-y-6 border-t border-neutral-800 pt-4">
-                  {/* Order Items */}
                   <div>
                     <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">Items</h4>
                     <div className="space-y-2">
@@ -148,8 +147,6 @@ export default function AdminOrdersPage() {
                       ))}
                     </div>
                   </div>
-
-                  {/* Status Update */}
                   <div>
                     <h4 className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-3">Update Status</h4>
                     <div className="flex flex-wrap gap-2">
@@ -167,8 +164,6 @@ export default function AdminOrdersPage() {
                       ))}
                     </div>
                   </div>
-
-                  {/* Cancellation Request */}
                   {order.cancellation && order.cancellation.status === "PENDING" && (
                     <div className="p-4 bg-amber-500/5 border border-amber-500/20 rounded-lg">
                       <h4 className="text-sm font-semibold text-amber-400 mb-2">⚠️ Cancellation Requested</h4>
@@ -183,8 +178,6 @@ export default function AdminOrdersPage() {
                       </div>
                     </div>
                   )}
-
-                  {/* Return Request */}
                   {order.return && order.return.status === "PENDING" && (
                     <div className="p-4 bg-blue-500/5 border border-blue-500/20 rounded-lg">
                       <h4 className="text-sm font-semibold text-blue-400 mb-2">🔄 Return Requested</h4>

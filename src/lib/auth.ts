@@ -14,7 +14,7 @@ export const auth = betterAuth({
       role: {
         type: "string",
         defaultValue: "USER",
-        input: false, // Cannot be set from client
+        input: false, 
       },
     },
   },

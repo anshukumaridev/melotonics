@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="min-h-screen bg-neutral-950 flex flex-col items-center justify-center font-sans p-4 relative overflow-hidden">
-      {/* Background technical styling */}
+
       <div className="absolute inset-0 z-0">
         <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[500px] w-[500px] rounded-full bg-emerald-500/10 opacity-20 blur-[120px]"></div>
         <div className="h-full w-full bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px]"></div>

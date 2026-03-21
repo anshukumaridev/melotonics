@@ -46,7 +46,7 @@ export function OrderActions({ orderId, status }: OrderActionsProps) {
       }
       setAction(null);
       setReason("");
-      // Refresh page to show updated status
+
       window.location.reload();
     } catch (err: any) {
       toast.error(err?.message || "Request failed.");

@@ -14,7 +14,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-neutral-950 px-4 py-20 text-neutral-50 selection:bg-blue-500/30">
       <div className="container mx-auto max-w-5xl">
-        {/* Page Header */}
+
         <div className="mb-16 text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-sm text-blue-400 mb-6">
             <GraduationCap className="size-4" />
@@ -33,7 +33,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        {/* About the Project */}
+
         <section className="mb-20">
           <h2 className="text-2xl font-semibold border-b border-neutral-800 pb-2 mb-6">
             About the Project
@@ -58,7 +58,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Tech Stack highlights */}
+
             <div className="grid grid-cols-2 gap-4">
               <div className="p-5 rounded-2xl bg-neutral-900/50 border border-neutral-800 flex flex-col items-center text-center">
                 <Code2 className="size-8 text-blue-400 mb-3" />
@@ -92,17 +92,23 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Profiles Section */}
+
         <section className="mb-20">
           <h2 className="text-2xl font-semibold border-b border-neutral-800 pb-2 mb-8">
             Project Team
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Student Profile */}
+
             <div className="group rounded-2xl border border-neutral-800 bg-neutral-900/50 p-8 text-center transition-colors hover:border-blue-500/30">
               <div className="mx-auto mb-5 size-32 overflow-hidden rounded-full border-2 border-neutral-700 bg-neutral-800 flex items-center justify-center">
-                {/* Replace src with your photo — e.g. "/student.jpg" */}
-                <span className="text-4xl text-neutral-600 select-none">👤</span>
+           <Image
+                  src="/anshu.jpg"
+                  alt="Project Creator"
+                  width={128}
+                  height={128}
+                  className="size-full object-cover"
+                  priority
+                />
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-xs text-blue-400 mb-3">
                 <BookOpen className="size-3" />
@@ -110,7 +116,7 @@ export default function AboutPage() {
               </div>
               <h3 className="text-xl font-semibold mb-1">Your Name</h3>
               <p className="text-sm text-neutral-500 mb-4">
-                Enrollment No: XXXXXXXXXX
+                Enrollment No: 2351113790
               </p>
               <div className="space-y-2 text-sm text-neutral-400">
                 <p>
@@ -123,20 +129,14 @@ export default function AboutPage() {
                 </p>
                 <p>
                   <span className="text-neutral-300 font-medium">
-                    Study Centre:
-                  </span>{" "}
-                  Your Study Centre Name & Code
-                </p>
-                <p>
-                  <span className="text-neutral-300 font-medium">
                     Regional Centre:
                   </span>{" "}
-                  Your Regional Centre
+                 29: Delhi 2
                 </p>
               </div>
             </div>
 
-            {/* Guide Profile */}
+
             <div className="group rounded-2xl border border-neutral-800 bg-neutral-900/50 p-8 text-center transition-colors hover:border-emerald-500/30">
               <div className="mx-auto mb-5 size-32 overflow-hidden rounded-full border-2 border-neutral-700">
                 <Image
@@ -159,22 +159,22 @@ export default function AboutPage() {
               <div className="space-y-2 text-sm text-neutral-400">
                 <p>
                   <span className="text-neutral-300 font-medium">
-                    Study Centre:
+                    Designation:
                   </span>{" "}
-                  Guide&apos;s Study Centre Name & Code
+                    Software Development Engineer
                 </p>
                 <p>
                   <span className="text-neutral-300 font-medium">
-                    University:
+                    Company:
                   </span>{" "}
-                  Indira Gandhi National Open University
+                  Evren Global Solutions Pvt. ltd.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Key Features */}
+
         <section className="mb-20">
           <h2 className="text-2xl font-semibold border-b border-neutral-800 pb-2 mb-6">
             Key Features
@@ -202,7 +202,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Technologies Used */}
+
         <section>
           <h2 className="text-2xl font-semibold border-b border-neutral-800 pb-2 mb-6">
             Technologies Used
@@ -244,7 +244,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Footer note */}
+
         <div className="mt-16 text-center text-xs text-neutral-600">
           This project is submitted in partial fulfilment of the requirements for
           the BCA degree at IGNOU.

@@ -59,8 +59,6 @@ export default function AdminProductsPage() {
   const [categories, setCategories] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-
-  // Modal state
   const [isOpen, setIsOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<ProductForm>(emptyForm);
@@ -82,14 +80,12 @@ export default function AdminProductsPage() {
     loadData();
   }, []);
 
-  // Open Create modal
   const openCreate = () => {
     setEditingId(null);
     setForm(emptyForm);
     setIsOpen(true);
   };
 
-  // Open Edit modal
   const openEdit = (product: any) => {
     setEditingId(product.id);
     setForm({
@@ -104,11 +100,9 @@ export default function AdminProductsPage() {
     setIsOpen(true);
   };
 
-  // Handle form field change
   const handleChange = (field: keyof ProductForm, value: string) => {
     setForm((prev) => {
       const next = { ...prev, [field]: value };
-      // Auto-generate slug from name
       if (field === "name" && !editingId) {
         next.slug = slugify(value);
       }
@@ -116,7 +110,6 @@ export default function AdminProductsPage() {
     });
   };
 
-  // Save (create or update)
   const handleSave = async () => {
     if (!form.name || !form.slug || !form.description || !form.price || !form.stock || !form.categoryId) {
       toast.error("Please fill in all required fields.");
@@ -158,7 +151,6 @@ export default function AdminProductsPage() {
     }
   };
 
-  // Delete
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to permanently delete this product?")) return;
     try {
@@ -186,7 +178,7 @@ export default function AdminProductsPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
-      {/* Header */}
+
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-white">Product Catalog</h1>
@@ -201,7 +193,7 @@ export default function AdminProductsPage() {
         </Button>
       </div>
 
-      {/* Search */}
+
       <div className="relative max-w-md">
         <Search className="absolute left-3 top-2.5 size-4 text-neutral-500" />
         <Input
@@ -212,7 +204,6 @@ export default function AdminProductsPage() {
         />
       </div>
 
-      {/* Product Table */}
       {filteredProducts.length === 0 ? (
         <Card className="bg-neutral-900/50 border-neutral-800">
           <CardContent className="py-12 text-center">
@@ -307,7 +298,6 @@ export default function AdminProductsPage() {
         </div>
       )}
 
-      {/* Create / Edit Product Dialog */}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="sm:max-w-[560px] bg-neutral-950 border-neutral-800 text-white max-h-[90vh] overflow-y-auto">
           <DialogHeader>
@@ -322,7 +312,7 @@ export default function AdminProductsPage() {
           </DialogHeader>
 
           <div className="space-y-4 py-2">
-            {/* Name */}
+
             <div className="space-y-2">
               <Label className="text-neutral-300">Product Name *</Label>
               <Input
@@ -333,7 +323,7 @@ export default function AdminProductsPage() {
               />
             </div>
 
-            {/* Slug */}
+
             <div className="space-y-2">
               <Label className="text-neutral-300">Slug *</Label>
               <Input
@@ -344,7 +334,7 @@ export default function AdminProductsPage() {
               />
             </div>
 
-            {/* Description */}
+
             <div className="space-y-2">
               <Label className="text-neutral-300">Description *</Label>
               <textarea
@@ -356,7 +346,7 @@ export default function AdminProductsPage() {
               />
             </div>
 
-            {/* Price & Stock (side by side) */}
+
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-neutral-300">Price ($) *</Label>
@@ -383,7 +373,7 @@ export default function AdminProductsPage() {
               </div>
             </div>
 
-            {/* Category */}
+
             <div className="space-y-2">
               <Label className="text-neutral-300">Category *</Label>
               <Select value={form.categoryId} onValueChange={(v: string | null) => handleChange("categoryId", v || "")}>
@@ -400,7 +390,7 @@ export default function AdminProductsPage() {
               </Select>
             </div>
 
-            {/* Images */}
+
             <div className="space-y-2">
               <Label className="text-neutral-300">Image URLs</Label>
               <Input

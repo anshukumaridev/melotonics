@@ -2,9 +2,9 @@ import { MetadataRoute } from "next";
 import prisma from "@/lib/prisma";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = "https://melotonics.com";
+  const baseUrl = "https://melotonics.vercel.app";
 
-  // Fetch all products
+
   const products = await prisma.product.findMany({
     select: { slug: true, updatedAt: true },
   });
@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Fetch all categories
+
   const categories = await prisma.category.findMany({
     select: { slug: true },
   });

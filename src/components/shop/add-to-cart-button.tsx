@@ -47,10 +47,10 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
     setIsAdding(true);
     
     try {
-      // Save to database
+
       await addToCartAction(session.user.id, product.id, 1);
       
-      // Also update local Zustand store for instant badge update
+
       addItem({
         productId: product.id,
         name: product.name,

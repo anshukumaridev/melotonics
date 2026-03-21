@@ -75,8 +75,6 @@ export default function AdminDashboard() {
           <p className="text-neutral-400 mt-1">Real-time performance metrics and recent activities.</p>
         </div>
       </div>
-
-      {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((stat, i) => (
           <motion.div
@@ -107,7 +105,6 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Recent Orders Table */}
         <Card className="col-span-1 lg:col-span-2 bg-neutral-900/50 border-neutral-800 backdrop-blur-sm">
           <CardHeader>
             <div className="flex items-center justify-between">
@@ -169,7 +166,6 @@ export default function AdminDashboard() {
           </CardContent>
         </Card>
 
-        {/* Top Products */}
         <Card className="col-span-1 bg-neutral-900/50 border-neutral-800 backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-white">Top Performers</CardTitle>

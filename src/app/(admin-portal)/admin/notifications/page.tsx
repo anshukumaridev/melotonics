@@ -19,7 +19,6 @@ export default function AdminNotificationsPage() {
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Form state
   const [mode, setMode] = useState<"broadcast" | "targeted">("broadcast");
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
@@ -59,7 +58,6 @@ export default function AdminNotificationsPage() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6">
-        {/* Mode selector */}
         <Card
           className={`cursor-pointer transition-all border-2 ${mode === "broadcast" ? "border-emerald-500 bg-emerald-500/5" : "border-neutral-800 bg-neutral-900/50 hover:border-neutral-700"}`}
           onClick={() => setMode("broadcast")}
@@ -91,7 +89,6 @@ export default function AdminNotificationsPage() {
         </Card>
       </div>
 
-      {/* Notification form */}
       <Card className="bg-neutral-900/50 border-neutral-800">
         <CardHeader>
           <CardTitle className="text-white flex items-center gap-2">

@@ -98,7 +98,7 @@ export default async function OrdersPage() {
                 ))}
               </div>
 
-              {/* Order Actions - Cancel / Return */}
+
               <OrderActions orderId={order.id} status={order.status} />
             </div>
           ))}

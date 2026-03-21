@@ -22,7 +22,7 @@ export default function CheckoutPage() {
   const { data: session } = useSession();
   const router = useRouter();
   const setTotalItems = useCart((s) => s.setTotalItems);
-  const [step, setStep] = useState<1 | 2 | 3>(1); // 1=address, 2=review, 3=done
+  const [step, setStep] = useState<1 | 2 | 3>(1); 
   const [cartItems, setCartItems] = useState<any[]>([]);
   const [addresses, setAddresses] = useState<any[]>([]);
   const [selectedAddressId, setSelectedAddressId] = useState<string>("");
@@ -85,7 +85,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto max-w-3xl px-4 py-8 space-y-6">
-      {/* Steps indicator */}
+
       <div className="flex items-center gap-2 text-sm">
         {[{ n: 1, l: "Shipping" }, { n: 2, l: "Review" }, { n: 3, l: "Confirmed" }].map((s, i) => (
           <div key={s.n} className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export default function CheckoutPage() {
         ))}
       </div>
 
-      {/* Step 1: Address Selection */}
+
       {step === 1 && (
         <div className="space-y-4">
           <h1 className="text-2xl font-bold text-white">Shipping Address</h1>
@@ -163,12 +163,12 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      {/* Step 2: Order Review */}
+
       {step === 2 && (
         <div className="space-y-4">
           <h1 className="text-2xl font-bold text-white">Review Your Order</h1>
 
-          {/* Items */}
+
           <Card className="bg-neutral-900/50 border-neutral-800">
             <CardHeader><CardTitle className="text-white flex items-center gap-2"><Package className="size-5" /> Items ({cartItems.length})</CardTitle></CardHeader>
             <CardContent className="space-y-3">
@@ -189,7 +189,6 @@ export default function CheckoutPage() {
             </CardContent>
           </Card>
 
-          {/* Shipping */}
           <Card className="bg-neutral-900/50 border-neutral-800">
             <CardContent className="py-4 px-5 flex items-center gap-3">
               <MapPin className="size-5 text-blue-400 shrink-0" />
@@ -199,7 +198,7 @@ export default function CheckoutPage() {
             </CardContent>
           </Card>
 
-          {/* Summary */}
+
           <Card className="bg-neutral-900/50 border-neutral-800">
             <CardContent className="py-4 px-5 space-y-2">
               <div className="flex justify-between text-sm text-neutral-400"><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
@@ -218,7 +217,7 @@ export default function CheckoutPage() {
         </div>
       )}
 
-      {/* Step 3: Confirmation */}
+
       {step === 3 && (
         <div className="text-center py-16 space-y-4">
           <CheckCircle2 className="size-20 text-emerald-400 mx-auto" />
