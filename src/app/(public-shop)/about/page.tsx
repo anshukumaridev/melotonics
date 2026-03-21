@@ -114,7 +114,7 @@ export default function AboutPage() {
                 <BookOpen className="size-3" />
                 Student
               </div>
-              <h3 className="text-xl font-semibold mb-1">Your Name</h3>
+              <h3 className="text-xl font-semibold mb-1">Anshu</h3>
               <p className="text-sm text-neutral-500 mb-4">
                 Enrollment No: 2351113790
               </p>
@@ -150,7 +150,7 @@ export default function AboutPage() {
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-400 mb-3">
                 <GraduationCap className="size-3" />
-                Project Guide
+                Abhay Yadav
               </div>
               <h3 className="text-xl font-semibold mb-1">Guide Name</h3>
               <p className="text-sm text-neutral-500 mb-4">
